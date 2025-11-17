@@ -1,0 +1,16 @@
+.container {
+  max-width: 700px;
+}
+
+.card {
+  border-radius: 10px;
+}
+
+.card-title {
+  color: #1e2a39;
+}
+
+.badge {
+  font-size: 0.9rem;
+  border-radius: 8px;
+}
