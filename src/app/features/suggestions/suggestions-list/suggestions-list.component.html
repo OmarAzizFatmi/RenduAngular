@@ -1,0 +1,24 @@
+<div class="container my-4">
+  <h3 class="mb-3">Liste des suggestions (module lazy)</h3>
+
+  <input
+    type="text"
+    class="form-control mb-3"
+    placeholder="Rechercher par titre ou catégorie"
+    [(ngModel)]="searchText"
+  />
+
+  <div *ngFor="let s of filterSuggestions()" class="card mb-2">
+    <div class="card-body">
+      <h5 class="card-title">{{ s.title }}</h5>
+      <p class="card-text">{{ s.description }}</p>
+      <p class="mb-1">
+        <strong>Catégorie :</strong> {{ s.category }}
+        | <strong>Date :</strong> {{ s.date | date: 'dd/MM/yyyy' }}
+      </p>
+      <button class="btn btn-sm btn-outline-primary" (click)="goToDetails(s.id)">
+        Détails
+      </button>
+    </div>
+  </div>
+</div>
