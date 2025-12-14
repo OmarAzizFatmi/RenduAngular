@@ -41,7 +41,7 @@
       <!-- Buttons (hidden if refused) -->
       <div *ngIf="s.status !== 'refusee'" class="d-flex gap-2">
         <button class="btn btn-primary d-flex align-items-center gap-2" (click)="likeSuggestion(s)">
-          👍 Like {{ s.likes }}
+          👍 Like {{ s.nbLikes }}
         </button>
         <button class="btn btn-outline-secondary d-flex align-items-center gap-2" (click)="addToFavorites(s)">
           ⭐ Ajouter aux favoris
@@ -60,7 +60,7 @@
             <h6 class="mb-0">{{ fav.title }}</h6>
             <small class="text-muted">{{ fav.category }} · {{ fav.date | date: 'dd MMM yyyy' }}</small>
           </div>
-          <span class="badge bg-info text-dark">Likes : {{ fav.likes }}</span>
+          <span class="badge bg-info text-dark">Likes : {{ fav.nbLikes }}</span>
         </div>
       </div>
     </div>

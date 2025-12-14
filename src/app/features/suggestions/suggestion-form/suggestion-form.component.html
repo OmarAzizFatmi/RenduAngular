@@ -1,0 +1,59 @@
+<div class="container my-4">
+  <h3 class="mb-3">{{ isEditMode ? 'Modifier une suggestion' : 'Ajouter une suggestion' }}</h3>
+
+  <form [formGroup]="suggestionForm" (ngSubmit)="onSubmit()">
+    <div class="mb-3">
+      <label class="form-label">Titre</label>
+      <input type="text" class="form-control" formControlName="title" />
+
+      <div class="text-danger" *ngIf="title.touched && title.errors">
+        <div *ngIf="title.errors['required']">Le titre est obligatoire.</div>
+        <div *ngIf="title.errors['minlength']">Le titre doit contenir au minimum 5 caractères.</div>
+        <div *ngIf="title.errors['pattern']">
+          Le titre doit contenir uniquement des lettres et commencer par une majuscule.
+        </div>
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Description</label>
+      <textarea rows="4" class="form-control" formControlName="description"></textarea>
+
+      <div class="text-danger" *ngIf="description.touched && description.errors">
+        <div *ngIf="description.errors['required']">La description est obligatoire.</div>
+        <div *ngIf="description.errors['minlength']">La description doit contenir au minimum 30 caractères.</div>
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Catégorie</label>
+      <select class="form-select" formControlName="category">
+        <option value="" disabled>Sélectionner une catégorie</option>
+        <option *ngFor="let c of categories" [value]="c">{{ c }}</option>
+      </select>
+
+      <div class="text-danger" *ngIf="category.touched && category.errors">
+        <div *ngIf="category.errors['required']">La catégorie est obligatoire.</div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label class="form-label">Date</label>
+        <input type="date" class="form-control" formControlName="date" readonly />
+      </div>
+
+      <div class="col-md-6 mb-3">
+        <label class="form-label">Status</label>
+        <input type="text" class="form-control" formControlName="status" readonly />
+      </div>
+    </div>
+
+    <div class="d-flex gap-2">
+      <button class="btn btn-primary" type="submit" [disabled]="suggestionForm.invalid">
+        Soumettre
+      </button>
+      <button class="btn btn-outline-secondary" type="button" (click)="onCancel()">Annuler</button>
+    </div>
+  </form>
+</div>

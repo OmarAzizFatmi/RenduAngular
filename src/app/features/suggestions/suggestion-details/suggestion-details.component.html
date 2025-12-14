@@ -1,5 +1,25 @@
 <div class="container my-4">
   <h3>Détails de la suggestion</h3>
-  <p *ngIf="id !== null">ID de la suggestion : {{ id }}</p>
-  <p *ngIf="id === null">Aucune suggestion sélectionnée.</p>
+
+  <div *ngIf="suggestion; else noSuggestion">
+    <p><strong>ID :</strong> {{ suggestion.id }}</p>
+    <p><strong>Titre :</strong> {{ suggestion.title }}</p>
+    <p><strong>Description :</strong> {{ suggestion.description }}</p>
+    <p><strong>Catégorie :</strong> {{ suggestion.category }}</p>
+    <p><strong>Date :</strong> {{ suggestion.date | date: 'dd/MM/yyyy' }}</p>
+    <p><strong>Status :</strong> {{ suggestion.status }}</p>
+    <p><strong>Likes :</strong> {{ suggestion.nbLikes }}</p>
+
+    <div class="d-flex gap-2">
+      <button class="btn btn-outline-secondary" (click)="goBack()">Retour</button>
+      <button class="btn btn-outline-primary" (click)="goToEdit()">Update</button>
+      <button class="btn btn-outline-danger" (click)="deleteSuggestion()">Supprimer</button>
+    </div>
+  </div>
+
+  <ng-template #noSuggestion>
+    <p *ngIf="id === null">Aucune suggestion sélectionnée.</p>
+    <p *ngIf="id !== null">Chargement...</p>
+    <button class="btn btn-outline-secondary" (click)="goBack()">Retour</button>
+  </ng-template>
 </div>

@@ -1,6 +1,8 @@
 <div class="container my-4">
   <h3 class="mb-3">Liste des suggestions (module lazy)</h3>
 
+  <button class="btn btn-success mb-3" (click)="goToAdd()">Ajouter suggestion</button>
+
   <input
     type="text"
     class="form-control mb-3"
@@ -16,9 +18,15 @@
         <strong>Catégorie :</strong> {{ s.category }}
         | <strong>Date :</strong> {{ s.date | date: 'dd/MM/yyyy' }}
       </p>
-      <button class="btn btn-sm btn-outline-primary" (click)="goToDetails(s.id)">
-        Détails
-      </button>
+
+      <div class="d-flex flex-wrap gap-2">
+        <button class="btn btn-sm btn-outline-primary" (click)="goToDetails(s.id)">Détails</button>
+        <button class="btn btn-sm btn-outline-secondary" (click)="goToEdit(s.id)">Update</button>
+        <button class="btn btn-sm btn-outline-danger" (click)="deleteSuggestion(s.id)">Supprimer</button>
+        <button class="btn btn-sm btn-outline-success" (click)="likeSuggestion(s)">
+          Like ({{ s.nbLikes }})
+        </button>
+      </div>
     </div>
   </div>
 </div>
